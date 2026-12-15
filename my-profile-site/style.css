@@ -1,0 +1,144 @@
+/* ---------- 블루프린트 배경 격자 (큰 격자 + 작은 격자) ---------- */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(23, 51, 90, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 51, 90, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(23, 51, 90, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 51, 90, 0.03) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-attachment: fixed;
+}
+.dark .blueprint-grid {
+  background-image:
+    linear-gradient(rgba(127, 159, 203, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 159, 203, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(127, 159, 203, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 159, 203, 0.04) 1px, transparent 1px);
+}
+
+/* ---------- 도면 모서리 마커 (좌상단·우하단 L자) ---------- */
+.corner-marks {
+  position: relative;
+}
+.corner-marks::before,
+.corner-marks::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #d97706;
+  pointer-events: none;
+}
+.corner-marks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.corner-marks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+.dark .corner-marks::before,
+.dark .corner-marks::after {
+  border-color: #fbbf24;
+}
+
+/* 스크롤 등장 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 카드 호버 효과 */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px rgba(217, 119, 6, 0.35);
+}
+
+/* 스킬 게이지: 눈금이 새겨진 트랙 (너비는 JS에서 설정) */
+.gauge {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 9px,
+    rgba(23, 51, 90, 0.25) 9px,
+    rgba(23, 51, 90, 0.25) 10px
+  );
+}
+.dark .gauge {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 9px,
+    rgba(127, 159, 203, 0.35) 9px,
+    rgba(127, 159, 203, 0.35) 10px
+  );
+}
+.skill-bar {
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 네비게이션 밑줄 + 현재 섹션 강조 (scrollspy) */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+.nav-link.is-active {
+  color: #17335a;
+}
+.dark .nav-link.is-active {
+  color: #fbbf24;
+}
+
+/* 스크롤 시 헤더 배경 */
+#site-header.is-scrolled {
+  background-color: rgba(238, 243, 250, 0.85);
+  backdrop-filter: blur(12px);
+  border-color: #d9e4f2;
+}
+.dark #site-header.is-scrolled {
+  background-color: rgba(10, 22, 40, 0.85);
+  border-color: #17335a;
+}
+
+/* 섹션 앵커 이동 시 고정 헤더에 가려지지 않도록 */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* 모션 축소 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .card-hover,
+  .skill-bar,
+  .nav-link::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaron KIM | Engineer</title>
+  <meta name="description" content="Aaron KIM - Wiring Harness System Engineer" />
+
+  <!-- 다크모드 깜빡임 방지: 페이지 로드 전에 테마 적용 -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            /* 블루프린트 네이비 */
+            navy: {
+              50: '#eef3fa',
+              100: '#d9e4f2',
+              200: '#b3c8e4',
+              300: '#7f9fcb',
+              400: '#4f77ad',
+              500: '#2f5a8f',
+              600: '#1f4475',
+              700: '#17335a',
+              800: '#10243f',
+              900: '#0a1628',
+              950: '#060f1e'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Pretendard', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Font: Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- 커스텀 스타일 (Tailwind로 표현하기 어려운 부분만) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="blueprint-grid bg-slate-50 text-slate-800 dark:bg-navy-900 dark:text-slate-200 font-sans antialiased transition-colors duration-300">
+
+  <!-- ================= 헤더 + 네비게이션 ================= -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="주요 메뉴">
+      <!-- 로고 -->
+      <a href="#home" class="font-mono text-lg font-extrabold tracking-tight text-navy-900 dark:text-white">
+        Aaron<span class="text-amber-600 dark:text-amber-400">.</span>KIM
+      </a>
+
+      <!-- 데스크톱 메뉴 -->
+      <div class="hidden items-center gap-8 md:flex">
+        <a href="#home" data-nav class="nav-link text-sm font-medium text-slate-600 transition hover:text-navy-700 dark:text-slate-300 dark:hover:text-amber-400">Home</a>
+        <a href="#about" data-nav class="nav-link text-sm font-medium text-slate-600 transition hover:text-navy-700 dark:text-slate-300 dark:hover:text-amber-400">About</a>
+        <a href="#skills" data-nav class="nav-link text-sm font-medium text-slate-600 transition hover:text-navy-700 dark:text-slate-300 dark:hover:text-amber-400">Skills</a>
+        <a href="#projects" data-nav class="nav-link text-sm font-medium text-slate-600 transition hover:text-navy-700 dark:text-slate-300 dark:hover:text-amber-400">Projects</a>
+        <a href="#contact" data-nav class="nav-link text-sm font-medium text-slate-600 transition hover:text-navy-700 dark:text-slate-300 dark:hover:text-amber-400">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- 다크/라이트 토글 -->
+        <button id="theme-toggle" type="button" aria-label="테마 전환"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-navy-200 bg-white text-slate-600 transition hover:bg-navy-50 dark:border-navy-600 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
+          <svg class="icon-moon h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+          <svg class="icon-sun hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+        </button>
+
+        <!-- 모바일 햄버거 버튼 -->
+        <button id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-navy-200 bg-white text-slate-600 transition hover:bg-navy-50 md:hidden dark:border-navy-600 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
+          <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden border-t border-navy-200 bg-white/95 backdrop-blur-md md:hidden dark:border-navy-700 dark:bg-navy-900/95">
+      <div class="flex flex-col px-6 py-4">
+        <a href="#home" data-mobile-link class="border-b border-navy-100 py-3 text-base font-medium text-slate-700 dark:border-navy-700 dark:text-slate-200">Home</a>
+        <a href="#about" data-mobile-link class="border-b border-navy-100 py-3 text-base font-medium text-slate-700 dark:border-navy-700 dark:text-slate-200">About</a>
+        <a href="#skills" data-mobile-link class="border-b border-navy-100 py-3 text-base font-medium text-slate-700 dark:border-navy-700 dark:text-slate-200">Skills</a>
+        <a href="#projects" data-mobile-link class="border-b border-navy-100 py-3 text-base font-medium text-slate-700 dark:border-navy-700 dark:text-slate-200">Projects</a>
+        <a href="#contact" data-mobile-link class="py-3 text-base font-medium text-slate-700 dark:text-slate-200">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Hero ================= -->
+    <section id="home" class="relative flex min-h-screen items-center overflow-hidden pt-24 pb-24">
+      <!-- 와이어 하니스 장식 라인 -->
+      <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-32 w-full text-amber-600/50 dark:text-amber-400/40" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" d="M0 84 H300 L340 40 H620 L660 92 H940 L980 56 H1200 L1240 84 H1440" />
+        <path vector-effect="non-scaling-stroke" d="M0 104 H180 L210 78 H760 L790 104 H1440" stroke-dasharray="4 6" />
+        <circle cx="300" cy="84" r="4" fill="currentColor" stroke="none" />
+        <circle cx="620" cy="40" r="4" fill="currentColor" stroke="none" />
+        <circle cx="940" cy="92" r="4" fill="currentColor" stroke="none" />
+        <circle cx="1200" cy="56" r="4" fill="currentColor" stroke="none" />
+      </svg>
+
+      <div class="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-6 md:grid-cols-5">
+        <div class="reveal md:col-span-3">
+          <p class="mb-4 inline-flex items-center gap-2 border border-amber-500/60 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-amber-800 dark:border-amber-400/40 dark:bg-navy-800 dark:text-amber-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            Available for opportunities
+          </p>
+          <h1 class="text-5xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-6xl dark:text-white">
+            Hi, I'm <span class="text-navy-700 dark:text-amber-400">Aaron KIM</span>
+          </h1>
+          <p class="mt-4 font-mono text-xl font-semibold text-slate-700 dark:text-slate-300">Engineer</p>
+          <p class="mt-2 text-lg text-slate-500 dark:text-slate-400">Wiring Harness System Engineer</p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#projects" class="bg-navy-800 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-navy-900/20 transition hover:-translate-y-0.5 hover:bg-navy-700 dark:bg-amber-500 dark:text-navy-900 dark:shadow-amber-500/20 dark:hover:bg-amber-400">
+              프로젝트 보기
+            </a>
+            <a href="#contact" class="border border-navy-300 bg-white px-6 py-3 text-sm font-semibold text-navy-800 transition hover:-translate-y-0.5 hover:border-navy-600 dark:border-navy-600 dark:bg-navy-800 dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-400">
+              연락하기
+            </a>
+          </div>
+        </div>
+
+        <!-- 아바타 (도면 제목란 스타일) -->
+        <div class="reveal flex justify-center md:col-span-2">
+          <div class="relative w-64 sm:w-72">
+            <div class="corner-marks border border-navy-800/70 bg-white p-1 shadow-xl dark:border-amber-400/50 dark:bg-navy-800">
+              <div class="flex h-48 items-center justify-center border border-dashed border-navy-300 bg-navy-50 text-6xl font-extrabold tracking-tight text-navy-800 sm:h-56 dark:border-navy-600 dark:bg-navy-900 dark:text-amber-400">
+                AK
+              </div>
+              <dl class="mt-1 grid grid-cols-2 border-t border-navy-200 font-mono text-[11px] dark:border-navy-600">
+                <dt class="px-2 py-1.5 text-navy-500 dark:text-navy-200">DWG NO.</dt>
+                <dd class="px-2 py-1.5 text-right font-semibold text-navy-800 dark:text-slate-200">AK-HRN-001</dd>
+                <dt class="border-t border-navy-100 px-2 py-1.5 text-navy-500 dark:border-navy-700 dark:text-navy-200">REV</dt>
+                <dd class="border-t border-navy-100 px-2 py-1.5 text-right font-semibold text-navy-800 dark:border-navy-700 dark:text-slate-200">A</dd>
+                <dt class="border-t border-navy-100 px-2 py-1.5 text-navy-500 dark:border-navy-700 dark:text-navy-200">ROLE</dt>
+                <dd class="border-t border-navy-100 px-2 py-1.5 text-right font-semibold text-navy-800 dark:border-navy-700 dark:text-slate-200">Harness Eng.</dd>
+              </dl>
+            </div>
+            <div class="absolute -bottom-4 -right-4 border border-amber-500 bg-white px-4 py-3 font-mono shadow-xl dark:bg-navy-800">
+              <p class="text-[11px] uppercase text-amber-700 dark:text-amber-400">Focus</p>
+              <p class="text-sm font-bold text-navy-900 dark:text-white">Wiring Harness</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section id="about" class="py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal mb-12">
+          <p class="font-mono text-sm font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">01 / About</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl dark:text-white">소개</h2>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-2">
+          <div class="reveal">
+            <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+              Wiring Harness System Engineer로서 차량 및 장비의 전장 배선 시스템을 설계하고 검증합니다.
+              복잡한 전기 시스템을 체계적으로 정리하고, 효율적이고 안정적인 구조를 만드는 데 관심이 많습니다.
+            </p>
+            <p class="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+              웹 기술(HTML, CSS, JavaScript)을 활용해 엔지니어링 데이터를 시각화하고 업무 도구를 개선하는 작업도 함께 하고 있습니다.
+            </p>
+          </div>
+
+          <div class="reveal grid grid-cols-2 gap-4">
+            <div class="card-hover corner-marks border border-navy-200 bg-white p-6 dark:border-navy-600 dark:bg-navy-800">
+              <p class="font-mono text-3xl font-extrabold text-navy-700 dark:text-amber-400">Engineer</p>
+              <p class="mt-1 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">직업 / 역할</p>
+            </div>
+            <div class="card-hover corner-marks border border-navy-200 bg-white p-6 dark:border-navy-600 dark:bg-navy-800">
+              <p class="font-mono text-3xl font-extrabold text-navy-700 dark:text-amber-400">Harness</p>
+              <p class="mt-1 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">주요 분야</p>
+            </div>
+            <div class="card-hover corner-marks col-span-2 border border-navy-200 bg-white p-6 dark:border-navy-600 dark:bg-navy-800">
+              <p class="text-sm font-semibold text-navy-900 dark:text-white">Wiring Harness System Engineer</p>
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">배선 시스템 설계 · 검증 · 문서화</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Skills ================= -->
+    <section id="skills" class="border-y border-navy-200 bg-white/80 py-24 dark:border-navy-700 dark:bg-navy-800/60">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal mb-12">
+          <p class="font-mono text-sm font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">02 / Skills</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl dark:text-white">기술 스택</h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- HTML -->
+          <div class="reveal card-hover corner-marks border border-navy-200 bg-slate-50 p-8 dark:border-navy-600 dark:bg-navy-900">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center border border-navy-300 bg-white font-mono text-lg font-bold text-navy-700 dark:border-navy-600 dark:bg-navy-800 dark:text-amber-400">H</div>
+            <h3 class="text-xl font-bold text-navy-900 dark:text-white">HTML</h3>
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">시맨틱 마크업과 접근성을 고려한 구조 설계</p>
+            <div class="gauge mt-6 h-2 w-full overflow-hidden bg-navy-100 dark:bg-navy-800">
+              <div class="skill-bar h-full bg-amber-500" data-level="90"></div>
+            </div>
+          </div>
+
+          <!-- CSS -->
+          <div class="reveal card-hover corner-marks border border-navy-200 bg-slate-50 p-8 dark:border-navy-600 dark:bg-navy-900">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center border border-navy-300 bg-white font-mono text-lg font-bold text-navy-700 dark:border-navy-600 dark:bg-navy-800 dark:text-amber-400">C</div>
+            <h3 class="text-xl font-bold text-navy-900 dark:text-white">CSS</h3>
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Flexbox, Grid, 반응형 레이아웃과 Tailwind CSS</p>
+            <div class="gauge mt-6 h-2 w-full overflow-hidden bg-navy-100 dark:bg-navy-800">
+              <div class="skill-bar h-full bg-amber-500" data-level="85"></div>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="reveal card-hover corner-marks border border-navy-200 bg-slate-50 p-8 dark:border-navy-600 dark:bg-navy-900">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center border border-navy-300 bg-white font-mono text-lg font-bold text-navy-700 dark:border-navy-600 dark:bg-navy-800 dark:text-amber-400">J</div>
+            <h3 class="text-xl font-bold text-navy-900 dark:text-white">JavaScript</h3>
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">DOM 제어, 이벤트 처리, 데이터 시각화</p>
+            <div class="gauge mt-6 h-2 w-full overflow-hidden bg-navy-100 dark:bg-navy-800">
+              <div class="skill-bar h-full bg-amber-500" data-level="80"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Projects ================= -->
+    <section id="projects" class="py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal mb-12">
+          <p class="font-mono text-sm font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">03 / Projects</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl dark:text-white">프로젝트 / 포트폴리오</h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- 예시 1: 실제 내용으로 교체 -->
+          <article class="reveal card-hover corner-marks group flex flex-col border border-navy-200 bg-white p-8 dark:border-navy-600 dark:bg-navy-800">
+            <div class="mb-6 flex h-40 items-center justify-center border border-dashed border-navy-300 bg-navy-50 font-mono text-xs uppercase tracking-widest text-navy-500 dark:border-navy-600 dark:bg-navy-900 dark:text-navy-200">FIG. 01</div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-amber-700 dark:text-amber-400">Example</p>
+            <h3 class="mt-1 text-xl font-bold text-navy-900 dark:text-white">배선 도면 검토 체크리스트</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">도면의 커넥터 번호, 와이어 색상, 경로 누락을 점검하는 체크리스트를 웹으로 구현한 예시입니다.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="border border-navy-200 bg-navy-50 px-2 py-0.5 font-mono text-xs text-navy-700 dark:border-navy-600 dark:bg-navy-900 dark:text-amber-300">HTML</span>
+              <span class="border border-navy-200 bg-navy-50 px-2 py-0.5 font-mono text-xs text-navy-700 dark:border-navy-600 dark:bg-navy-900 dark:text-amber-300">JavaScript</span>
+            </div>
+            <a href="#" aria-disabled="true" class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline dark:text-amber-400">자세히 보기 &rarr;</a>
+          </article>
+
+          <!-- 예시 2: 실제 내용으로 교체 -->
+          <article class="reveal card-hover corner-marks group flex flex-col border border-navy-200 bg-white p-8 dark:border-navy-600 dark:bg-navy-800">
+            <div class="mb-6 flex h-40 items-center justify-center border border-dashed border-navy-300 bg-navy-50 font-mono text-xs uppercase tracking-widest text-navy-500 dark:border-navy-600 dark:bg-navy-900 dark:text-navy-200">FIG. 02</div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-amber-700 dark:text-amber-400">Example</p>
+            <h3 class="mt-1 text-xl font-bold text-navy-900 dark:text-white">하니스 회로 데이터 대시보드</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">회로별 와이어 길이와 부품 수를 차트로 보여주는 대시보드 구성을 예시로 담았습니다.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="border border-navy-200 bg-navy-50 px-2 py-0.5 font-mono text-xs text-navy-700 dark:border-navy-600 dark:bg-navy-900 dark:text-amber-300">JavaScript</span>
+              <span class="border border-navy-200 bg-navy-50 px-2 py-0.5 font-mono text-xs text-navy-700 dark:border-navy-600 dark:bg-navy-900 dark:text-amber-300">Tailwind</span>
+            </div>
+            <a href="#" aria-disabled="true" class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline dark:text-amber-400">자세히 보기 &rarr;</a>
+          </article>
+
+          <!-- 예시 3: 실제 내용으로 교체 -->
+          <article class="reveal card-hover corner-marks group flex flex-col border border-navy-200 bg-white p-8 dark:border-navy-600 dark:bg-navy-800">
+            <div class="mb-6 flex h-40 items-center justify-center border border-dashed border-navy-300 bg-navy-50 font-mono text-xs uppercase tracking-widest text-navy-500 dark:border-navy-600 dark:bg-navy-900 dark:text-navy-200">FIG. 03</div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-amber-700 dark:text-amber-400">Example</p>
+            <h3 class="mt-1 text-xl font-bold text-navy-900 dark:text-white">커넥터·와이어 사양 조회 도구</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">커넥터 핀 번호와 와이어 사양을 검색하는 조회 도구를 예시로 소개합니다.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="border border-navy-200 bg-navy-50 px-2 py-0.5 font-mono text-xs text-navy-700 dark:border-navy-600 dark:bg-navy-900 dark:text-amber-300">Wiring Harness</span>
+              <span class="border border-navy-200 bg-navy-50 px-2 py-0.5 font-mono text-xs text-navy-700 dark:border-navy-600 dark:bg-navy-900 dark:text-amber-300">Engineering</span>
+            </div>
+            <a href="#" aria-disabled="true" class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline dark:text-amber-400">자세히 보기 &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section id="contact" class="border-t border-navy-200 bg-white/80 py-24 dark:border-navy-700 dark:bg-navy-800/60">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <div class="reveal">
+          <p class="font-mono text-sm font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">04 / Contact</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl dark:text-white">함께 이야기해요</h2>
+          <p class="mt-4 text-lg text-slate-500 dark:text-slate-400">협업, 프로젝트 문의, 기술 이야기 모두 환영합니다.</p>
+
+          <div class="corner-marks mt-10 inline-flex flex-col items-center gap-4 border border-navy-200 bg-slate-50 px-10 py-8 dark:border-navy-600 dark:bg-navy-900">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-400">Contact ID</p>
+            <p id="contact-id" class="font-mono text-2xl font-extrabold text-navy-900 dark:text-white">AaronKim</p>
+            <button id="copy-btn" type="button"
+              class="bg-navy-800 px-5 py-2 text-sm font-semibold text-white transition hover:bg-navy-700 dark:bg-amber-500 dark:text-navy-900 dark:hover:bg-amber-400">
+              복사하기
+            </button>
+            <p id="copy-feedback" class="h-4 text-xs text-emerald-600 opacity-0 transition-opacity dark:text-emerald-400">복사되었습니다!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="border-t border-navy-200 py-8 dark:border-navy-700">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 text-sm text-slate-500 sm:flex-row dark:text-slate-400">
+      <p>&copy; <span id="year"></span> Aaron KIM. All rights reserved.</p>
+      <a href="#home" class="font-mono font-medium hover:text-navy-700 dark:hover:text-amber-400">맨 위로 &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

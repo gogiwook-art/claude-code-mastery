@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카운터 앱</title>
+  <!-- Tailwind Play CDN: 학습/프로토타입용. 운영 환경에서는 CLI 또는 PostCSS 빌드를 권장 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 flex items-center justify-center font-sans">
+  <main class="bg-white rounded-2xl shadow-lg p-10 w-full max-w-sm text-center">
+    <h1 class="text-xl font-semibold text-slate-700 mb-6">카운터</h1>
+
+    <!-- aria-live: 스크린 리더가 값 변경을 알 수 있도록 함 -->
+    <output id="count" aria-live="polite"
+            class="block text-7xl font-bold text-blue-700 tabular-nums mb-8">0</output>
+
+    <div class="flex gap-3 justify-center">
+      <button id="decrement"
+              class="flex-1 rounded-xl bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white font-semibold py-3 transition">
+        -1
+      </button>
+      <button id="reset"
+              class="flex-1 rounded-xl bg-blue-200 hover:bg-blue-300 active:bg-blue-400 text-blue-800 font-semibold py-3 transition">
+        리셋
+      </button>
+      <button id="increment"
+              class="flex-1 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 transition">
+        +1
+      </button>
+    </div>
+  </main>
+
+  <script>
+    // 상태는 한 곳(count)에만 두고, 변경 후 render()로 화면을 다시 그린다.
+    // DOM 값을 직접 읽어 계산하면 상태와 화면이 어긋나기 쉽기 때문이다.
+    const state = { count: 0 };
+
+    const countEl = document.getElementById('count');
+
+    function render() {
+      countEl.textContent = state.count;
+    }
+
+    // 버튼 id → 동작 매핑. 이벤트 위임 대신 명시적으로 바인딩해 흐름을 단순하게 유지한다.
+    const actions = {
+      increment: () => { state.count += 1; },
+      decrement: () => { state.count -= 1; },
+      reset:     () => { state.count = 0; },
+    };
+
+    Object.entries(actions).forEach(([id, action]) => {
+      document.getElementById(id).addEventListener('click', () => {
+        action();
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

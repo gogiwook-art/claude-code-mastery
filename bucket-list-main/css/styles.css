@@ -1,0 +1,297 @@
+/* 커스텀 스타일 (Tailwind CSS 보완용) */
+
+/* ===== 색상 변수 (라이트 / 다크 모드) ===== */
+:root {
+    --bg-grad: linear-gradient(135deg, #eef2ff 0%, #fdf4ff 50%, #ecfeff 100%);
+    --panel-bg: rgba(255, 255, 255, 0.85);
+    --card-bg: #ffffff;
+    --accent-1: #6366f1;
+    --accent-2: #a855f7;
+    --accent-done: #10b981;
+}
+
+/* ===== 배경 그라데이션 ===== */
+/* Tailwind의 bg-gray-50은 background-color만 설정하므로 background-image는 그대로 적용됩니다. */
+body {
+    background-image:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.18), transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(236, 72, 153, 0.14), transparent 40%),
+        var(--bg-grad);
+    background-attachment: fixed;
+}
+
+/* ===== 여백 / 간격 ===== */
+.container > header {
+    margin-bottom: 2.5rem;
+}
+
+.container > .mb-6 {
+    margin-bottom: 1.75rem;
+}
+
+/* 상단 패널(통계, 입력 폼, 필터)을 유리 느낌의 카드로 */
+.container > .bg-white {
+    background-color: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px -12px rgba(79, 70, 229, 0.25);
+    padding: 1.5rem 1.75rem;
+}
+
+/* ===== 입력 필드 ===== */
+#bucketInput,
+#editInput {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#bucketInput:focus,
+#editInput:focus {
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+/* ===== 버튼 호버 효과 ===== */
+
+/* 추가 / 저장 버튼: 그라데이션 + 떠오르는 호버 */
+#bucketForm button[type="submit"],
+#editForm button[type="submit"] {
+    background-image: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#bucketForm button[type="submit"]:hover,
+#editForm button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px rgba(99, 102, 241, 0.6);
+    filter: brightness(1.05);
+}
+
+/* 취소 버튼 */
+#editForm button:not([type="submit"]) {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#editForm button:not([type="submit"]):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.25);
+}
+
+/* 필터 버튼 */
+.container .filter-btn {
+    background-color: #f3f4f6;
+    color: #6b7280;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.container .filter-btn:hover {
+    background-color: #e0e7ff;
+    color: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px -6px rgba(99, 102, 241, 0.45);
+}
+
+.container .filter-btn.active {
+    background-image: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    background-color: var(--accent-1);
+    color: white;
+    box-shadow: 0 8px 18px -8px rgba(99, 102, 241, 0.7);
+}
+
+/* 항목의 수정 / 삭제 버튼 */
+#bucketListContainer .bucket-item > div:last-child button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#bucketListContainer .bucket-item > div:last-child button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== 버킷 리스트 카드 ===== */
+#bucketListContainer > .bucket-item + .bucket-item {
+    margin-top: 1rem;
+}
+
+#bucketListContainer .bucket-item {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-left: 4px solid var(--accent-1);
+    border-radius: 1rem;
+    box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.15);
+    padding: 1.1rem 1.25rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+#bucketListContainer .bucket-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px -12px rgba(99, 102, 241, 0.35);
+}
+
+/* 완료된 항목은 초록 강조선 */
+#bucketListContainer .bucket-item:has(.line-through) {
+    border-left-color: var(--accent-done);
+    opacity: 0.85;
+}
+
+/* 버킷 리스트 항목 애니메이션 */
+.bucket-item {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 완료된 항목 스타일 */
+.bucket-item .line-through {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* 체크박스 호버 효과 (항목의 첫 번째 버튼 = 체크박스만 대상) */
+.bucket-item > button:first-child:hover {
+    transform: scale(1.1);
+}
+
+/* 스크롤바 스타일 (Chrome, Safari) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 640px) {
+    .bucket-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bucket-item > div:last-child {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 8px;
+    }
+
+    .container .filter-btn {
+        font-size: 0.875rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .container > .bg-white {
+        padding: 1.25rem;
+    }
+}
+
+/* 입력 필드 포커스 효과 */
+input:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 버튼 클릭 효과 */
+button:active {
+    transform: scale(0.98);
+}
+
+/* 빈 상태 메시지 애니메이션 */
+#emptyState {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 모달 백드롭 애니메이션 */
+#editModal {
+    animation: fadeIn 0.2s ease-in;
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+#editModal > div {
+    animation: scaleIn 0.2s ease-out;
+    border-radius: 1.25rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 통계 숫자 애니메이션 */
+#totalCount, #completedCount, #progressCount, #completionRate {
+    transition: all 0.3s ease;
+}
+
+/* 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%);
+        --panel-bg: rgba(30, 41, 59, 0.8);
+        --card-bg: #1e293b;
+    }
+
+    body {
+        background-color: #1f2937;
+    }
+
+    .bg-white {
+        background-color: #374151;
+    }
+
+    .text-gray-800 {
+        color: #f3f4f6;
+    }
+
+    .text-gray-600 {
+        color: #d1d5db;
+    }
+
+    .border-gray-300 {
+        border-color: #4b5563;
+    }
+
+    .container .filter-btn {
+        background-color: #374151;
+        color: #d1d5db;
+    }
+
+    .container .filter-btn:hover {
+        background-color: #4b5563;
+        color: #e0e7ff;
+    }
+}
